@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#092b3d">
+<title>Shahed Beverages & Snacks | Bulk Orders</title>
+<style>
+:root{--navy:#092b3d;--blue:#087e9b;--cyan:#16b8c7;--gold:#ffca62;--paper:#f4f8fa;--ink:#172b36}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--paper);color:var(--ink)}
+header{background:linear-gradient(120deg,#062b40,#087e9b);color:white;padding:22px max(5%,calc((100% - 1120px)/2))}
+.top{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}.brand{font-size:25px;font-weight:800}.brand span{color:var(--gold)}
+nav a{color:white;text-decoration:none;margin-left:18px;font-weight:600;font-size:14px}
+.hero{max-width:1120px;margin:auto;padding:54px 5% 60px;color:white}
+.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.08;margin:0 0 14px;max-width:700px}
+.hero p{font-size:17px;line-height:1.6;max-width:650px;color:#e4f4f8}
+.btn{display:inline-block;background:var(--gold);color:#142d38;text-decoration:none;padding:13px 20px;border-radius:9px;font-weight:800;border:0;cursor:pointer}
+.hero .btn{margin-top:10px}.wrap{max-width:1120px;margin:auto;padding:35px 5%}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;flex-wrap:wrap;margin-bottom:20px}
+h2{margin:0;color:var(--navy);font-size:28px}.muted{color:#60737c;font-size:14px;line-height:1.5}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tab{border:1px solid #c8d8df;background:white;padding:10px 15px;border-radius:30px;cursor:pointer;font-weight:700;color:var(--navy)}.tab.active{background:var(--navy);color:white}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.card{background:white;border:1px solid #e0e9ed;border-radius:14px;padding:17px;box-shadow:0 5px 18px #153a4a0a}
+.icon{font-size:32px}.card h3{margin:10px 0 5px;font-size:17px}.size{font-size:13px;color:#6b7c84}.price{font-size:18px;font-weight:800;color:var(--blue);margin:12px 0}
+.add{width:100%;padding:10px;border:0;border-radius:8px;background:#e6f6f8;color:#05677d;font-weight:800;cursor:pointer}.add:hover{background:#c9eef2}
+.orderbox{background:white;border-radius:16px;padding:22px;box-shadow:0 5px 22px #153a4a12}
+.row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #edf1f3}.row button{border:0;background:#ffe9e9;color:#a32b2b;border-radius:6px;padding:4px 8px;cursor:pointer}
+input,textarea{width:100%;padding:12px;border:1px solid #ccd9de;border-radius:8px;font:inherit;margin:6px 0 12px}
+label{font-size:14px;font-weight:700}.total{font-size:22px;font-weight:900;color:var(--navy);margin:16px 0}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.info div{background:#e8f4f7;padding:18px;border-radius:12px}
+footer{background:var(--navy);color:#dcebf0;text-align:center;padding:24px;font-size:14px}
+.notice{background:#fff6df;border:1px solid #ffe3a2;padding:13px;border-radius:9px;font-size:13px;line-height:1.5;margin:15px 0}
+@media(max-width:600px){nav a{margin:0 10px 0 0}.hero{padding-top:38px}.wrap{padding-top:28px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top">
+  <div class="brand">🥤 SHA<span>HED</span> DRINKS & SNACKS</div>
+  <nav><a href="#products">Products</a><a href="#bulk">Bulk Order</a><a href="#contact">Contact</a></nav>
+ </div>
+</header>
+<div style="background:linear-gradient(120deg,#062b40,#087e9b)">
+<section class="hero">
+ <h1>Cold drinks, water & snacks — delivered for your bulk orders.</h1>
+ <p>Order beverages and snacks for events, functions, shops, offices and parties. Choose your products, add quantities and send your order directly on WhatsApp.</p>
+ <a class="btn" href="#products">Explore Products</a>
+</section>
+</div>
+<main>
+<section class="wrap" id="products">
+ <div class="section-head"><div><h2>Our Products</h2><div class="muted">Select items to build your bulk order.</div></div></div>
+ <div class="notice"><b>Price note:</b> The prices shown are sample planning prices in ₹, not confirmed live wholesale quotes. Final rate, pack size, stock and delivery charges will be confirmed before accepting your order. Update the prices in this HTML to your actual rates.</div>
+ <div class="tabs">
+  <button class="tab active" data-cat="all">All</button>
+  <button class="tab" data-cat="soft">Cool Drinks</button>
+  <button class="tab" data-cat="water">Water</button>
+  <button class="tab" data-cat="juice">Juices & Energy</button>
+  <button class="tab" data-cat="snacks">Snacks</button>
+ </div>
+ <div class="grid" id="catalog"></div>
+</section>
+<section class="wrap" id="bulk">
+ <div class="section-head"><div><h2>Bulk Order Summary</h2><div class="muted">Add quantities, then send your order on WhatsApp.</div></div></div>
+ <div class="orderbox">
+  <div id="cart"><p class="muted">Your order is empty. Add products above to get started.</p></div>
+  <div class="total" id="total">Estimated total: ₹0</div>
+  <label for="customer">Your name</label><input id="customer" placeholder="Enter your name">
+  <label for="event">Delivery area / event location</label><input id="event" placeholder="Enter delivery location">
+  <label for="date">Required date</label><input id="date" type="date">
+  <label for="notes">Additional details</label><textarea id="notes" rows="3" placeholder="Quantity details, preferred brands, delivery time, etc."></textarea>
+  <button class="btn" onclick="sendOrder()">Send Bulk Order on WhatsApp</button>
+  <p class="muted">Your WhatsApp message will include the selected products and estimated total. Order is confirmed only after availability and final pricing are agreed.</p>
+ </div>
+</section>
+<section class="wrap" id="contact">
+ <h2>Contact & Location</h2><br>
+ <div class="info">
+  <div><b>📞 Phone / WhatsApp</b><p><a href="tel:9581166271">9581166271</a></p></div>
+  <div><b>📍 Address</b><p>Chandrayangutta, Hyderabad, Telangana</p></div>
+  <div><b>📦 Bulk bookings</b><p>For parties, weddings, functions, shops and other bulk requirements.</p></div>
+ </div>
+</section>
+</main>
+<footer>© <span id="year"></span> Shahed Drinks & Snacks · Chandrayangutta, Hyderabad<br>Bulk orders by phone / WhatsApp: 9581166271</footer>
+<script>
+const products = [
+ {id:1,cat:'soft',name:'Coca-Cola',size:'250 ml bottle · per bottle',price:20,icon:'🥤'},
+ {id:2,cat:'soft',name:'Coca-Cola',size:'750 ml bottle · per bottle',price:40,icon:'🥤'},
+ {id:3,cat:'soft',name:'Coca-Cola',size:'2 L bottle · per bottle',price:100,icon:'🥤'},
+ {id:4,cat:'soft',name:'Thums Up',size:'250 ml bottle · per bottle',price:20,icon:'🥤'},
+ {id:5,cat:'soft',name:'Thums Up',size:'750 ml bottle · per bottle',price:40,icon:'🥤'},
+ {id:6,cat:'soft',name:'Sprite',size:'750 ml bottle · per bottle',price:40,icon:'🍋'},
+ {id:7,cat:'soft',name:'Sprite',size:'2 L bottle · per bottle',price:100,icon:'🍋'},
+ {id:8,cat:'soft',name:'Fanta',size:'750 ml bottle · per bottle',price:40,icon:'🍊'},
+ {id:9,cat:'soft',name:'Limca',size:'750 ml bottle · per bottle',price:40,icon:'🍋'},
+ {id:10,cat:'soft',name:'Pepsi',size:'750 ml bottle · per bottle',price:40,icon:'🥤'},
+ {id:11,cat:'soft',name:'7UP',size:'750 ml bottle · per bottle',price:40,icon:'🍋'},
+ {id:12,cat:'soft',name:'Mountain Dew',size:'750 ml bottle · per bottle',price:40,icon:'💚'},
+ {id:13,cat:'soft',name:'Mirinda',size:'750 ml bottle · per bottle',price:40,icon:'🍊'},
+ {id:14,cat:'juice',name:'Maaza',size:'600 ml bottle · per bottle',price:40,icon:'🥭'},
+ {id:15,cat:'juice',name:'Slice',size:'600 ml bottle · per bottle',price:40,icon:'🥭'},
+ {id:16,cat:'juice',name:'Frooti',size:'600 ml bottle · per bottle',price:40,icon:'🥭'},
+ {id:17,cat:'juice',name:'Sting Energy',size:'250 ml can/bottle · per piece',price:20,icon:'⚡'},
+ {id:18,cat:'juice',name:'Red Bull',size:'250 ml can · per can',price:125,icon:'⚡'},
+ {id:19,cat:'water',name:'Bisleri Water',size:'500 ml bottle · per bottle',price:10,icon:'💧'},
+ {id:20,cat:'water',name:'Bisleri Water',size:'1 L bottle · per bottle',price:20,icon:'💧'},
+ {id:21,cat:'water',name:'Kinley Water',size:'500 ml bottle · per bottle',price:10,icon:'💧'},
+ {id:22,cat:'water',name:'Kinley Water',size:'1 L bottle · per bottle',price:20,icon:'💧'},
+ {id:23,cat:'water',name:'Aquafina Water',size:'1 L bottle · per bottle',price:20,icon:'💧'},
+ {id:24,cat:'water',name:'Rail Neer Water',size:'1 L bottle · per bottle',price:15,icon:'💧'},
+ {id:25,cat:'snacks',name:'Lays Chips',size:'Small pack · per packet',price:10,icon:'🍟'},
+ {id:26,cat:'snacks',name:'Kurkure',size:'Small pack · per packet',price:10,icon:'🌶️'},
+ {id:27,cat:'snacks',name:'Bingo! Mad Angles',size:'Small pack · per packet',price:10,icon:'🔺'},
+ {id:28,cat:'snacks',name:'Haldiram Namkeen',size:'Small pack · per packet',price:20,icon:'🥨'},
+ {id:29,cat:'snacks',name:'Parle-G Biscuits',size:'Small pack · per packet',price:10,icon:'🍪'},
+ {id:30,cat:'snacks',name:'Good Day Biscuits',size:'Small pack · per packet',price:10,icon:'🍪'}
+];
+let cart={};
+const money=n=>'₹'+n.toLocaleString('en-IN');
+function render(cat='all'){
+ const list=products.filter(p=>cat==='all'||p.cat===cat);
+ document.getElementById('catalog').innerHTML=list.map(p=>`<article class="card"><div class="icon">${p.icon}</div><h3>${p.name}</h3><div class="size">${p.size}</div><div class="price">${money(p.price)}</div><button class="add" onclick="add(${p.id})">＋ Add to order</button></article>`).join('');
+}
+function add(id){cart[id]=(cart[id]||0)+1;renderCart()}
+function change(id,delta){cart[id]=(cart[id]||0)+delta;if(cart[id]<=0)delete cart[id];renderCart()}
+function renderCart(){
+ const entries=Object.entries(cart);
+ const box=document.getElementById('cart');
+ if(!entries.length){box.innerHTML='<p class="muted">Your order is empty. Add products above to get started.</p>'}
+ else{box.innerHTML=entries.map(([id,q])=>{let p=products.find(x=>x.id==id);return `<div class="row"><div><b>${p.name}</b><div class="muted">${p.size} · ${money(p.price)} each</div></div><div style="text-align:right;white-space:nowrap"><button onclick="change(${id},-1)">−</button> <b>${q}</b> <button onclick="change(${id},1)">+</button><div><b>${money(q*p.price)}</b></div></div></div>`}).join('')}
+ document.getElementById('total').textContent='Estimated total: '+money(entries.reduce((s,[id,q])=>s+products.find(p=>p.id==id).price*q,0));
+}
+function sendOrder(){
+ const entries=Object.entries(cart);if(!entries.length){alert('Please add at least one product.');return}
+ const name=document.getElementById('customer').value.trim(),loc=document.getElementById('event').value.trim(),date=document.getElementById('date').value,notes=document.getElementById('notes').value.trim();
+ const lines=entries.map(([id,q])=>{let p=products.find(x=>x.id==id);return `• ${p.name} (${p.size}) x ${q} = ${money(p.price*q)}`});
+ const total=entries.reduce((s,[id,q])=>s+products.find(p=>p.id==id).price*q,0);
+ const msg=`BULK ORDER REQUEST – Shahed Drinks & Snacks%0A%0AName: ${encodeURIComponent(name||'Not provided')}%0ADelivery area: ${encodeURIComponent(loc||'To be confirmed')}%0ADate: ${encodeURIComponent(date||'To be confirmed')}%0A%0A${encodeURIComponent(lines.join('\n'))}%0A%0AEstimated total: ${encodeURIComponent(money(total))}%0ANotes: ${encodeURIComponent(notes||'None')}%0A%0APlease confirm stock, final wholesale price and delivery.`;
+ window.open('https://wa.me/919581166271?text='+msg,'_blank');
+}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');render(b.dataset.cat)}));
+document.getElementById('year').textContent=new Date().getFullYear();render();renderCart();
+</script>
+</body>
+</html>
